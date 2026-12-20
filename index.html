@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c3b">
+  <meta name="description" content="مهرازهوش گیم؛ بازی کن، یاد بگیر و پیشرفت کن.">
+  <title>مهرازهوش گیم | بازی کن، یاد بگیر، پیشرفت کن</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="صفحه اصلی مهرازهوش گیم">
+      <span class="brand-mark">م</span>
+      <span><b>مهرازهوش</b><small>گیم و یادگیری</small></span>
+    </a>
+    <button class="profile-btn" id="profileBtn" aria-label="نمایش رکوردها">🏆 <span id="totalScore">۰</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">باشگاه بازی و یادگیری</span>
+        <h1>هوشت رو<br><em>به چالش بکش!</em></h1>
+        <p>بازی کن، مهارت تازه یاد بگیر و رکورد خودت رو بهتر کن.</p>
+        <a class="primary-btn" href="#games">شروع بازی <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="brain">🧠</div><span class="spark s1">✦</span><span class="spark s2">✧</span>
+        <span class="float-card fc1">+ امتیاز</span><span class="float-card fc2">چالش روز</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="آمار شما">
+      <div><strong id="gamesPlayed">۰</strong><span>بازی انجام‌شده</span></div>
+      <div><strong id="bestScore">۰</strong><span>بهترین امتیاز</span></div>
+      <div><strong id="streak">۰</strong><span>رکورد متوالی</span></div>
+    </section>
+
+    <section class="section-head" id="games">
+      <div><span class="eyebrow">کتابخانه بازی‌ها</span><h2>از کجا شروع کنیم؟</h2></div>
+      <span class="free-tag">همیشه رایگان</span>
+    </section>
+
+    <nav class="filters" aria-label="دسته‌بندی بازی‌ها">
+      <button class="filter active" data-filter="همه">همه</button>
+      <button class="filter" data-filter="حافظه">حافظه</button>
+      <button class="filter" data-filter="منطق">منطق</button>
+      <button class="filter" data-filter="سرعت">سرعت عمل</button>
+      <button class="filter" data-filter="دانستنی">دانستنی</button>
+    </nav>
+
+    <section class="game-grid" id="gameGrid">
+      <button class="game-card" data-game="memory" data-category="حافظه"><span class="game-icon purple">🧩</span><span class="game-info"><b>حافظه تصویری</b><small>جفت‌های مشابه را پیدا کن</small><i>حافظه · آسان تا سخت</i></span><span class="card-arrow">←</span></button>
+      <button class="game-card" data-game="pattern" data-category="منطق"><span class="game-icon orange">🔢</span><span class="game-info"><b>الگوی بعدی</b><small>عدد بعدی دنباله را حدس بزن</small><i>منطق · سه سطح</i></span><span class="card-arrow">←</span></button>
+      <button class="game-card" data-game="word" data-category="دانستنی"><span class="game-icon green">🔤</span><span class="game-info"><b>حدس واژه</b><small>واژه پنهان را کشف کن</small><i>واژگان · تمرکز</i></span><span class="card-arrow">←</span></button>
+      <button class="game-card" data-game="logic" data-category="منطق"><span class="game-icon blue">💡</span><span class="game-info"><b>معمای منطقی</b><small>با دقت به سؤال پاسخ بده</small><i>تفکر · استدلال</i></span><span class="card-arrow">←</span></button>
+      <button class="game-card" data-game="reaction" data-category="سرعت"><span class="game-icon pink">⚡</span><span class="game-info"><b>سرعت واکنش</b><small>در لحظه درست لمس کن</small><i>سرعت · تمرکز</i></span><span class="card-arrow">←</span></button>
+      <button class="game-card" data-game="quiz" data-category="دانستنی"><span class="game-icon gold">🏅</span><span class="game-info"><b>دانش عمومی</b><small>دانسته‌هایت را محک بزن</small><i>آموزش · مسابقه</i></span><span class="card-arrow">←</span></button>
+    </section>
+
+    <section class="daily">
+      <div class="daily-icon">🌟</div><div><span class="eyebrow">پیشنهاد امروز</span><h3>یک چالش، یک قدم پیشرفت</h3><p>هر روز یک بازی کوتاه انجام بده و رکورد خودت را ارتقا بده.</p></div>
+      <button id="dailyBtn">چالش امروز</button>
+    </section>
+  </main>
+
+  <footer><b>مهرازهوش گیم</b><span>بازی کن، یاد بگیر، پیشرفت کن.</span><small>نسخه آزمایشی · ساخته‌شده برای گروه آموزشی مهرازهوش</small></footer>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head"><div><span class="eyebrow" id="gameCategory">بازی</span><h2 id="gameTitle">عنوان بازی</h2></div><button class="close-btn" id="closeModal" aria-label="بستن">×</button></div>
+      <div class="game-content" id="gameContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
