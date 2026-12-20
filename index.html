@@ -1,90 +1,25 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090d18">
-  <title>GAME FARA AI | میدان رقابت</title>
-  <meta name="description" content="GAME FARA AI؛ میدان بازی، رقابت و رکوردشکنی">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18"><title>GAME FARA AI</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-<header class="topbar">
-  <a class="brand" href="#" data-page="home" aria-label="GAME FARA AI">
-    <span class="brand-mark">F<span>✦</span></span>
-    <span class="brand-name">GAME <b>FARA AI</b><small>PLAY · LEVEL UP · REPEAT</small></span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
-  <nav id="mainNav">
-    <button class="nav-btn active" data-page="home">خانه</button>
-    <button class="nav-btn" data-page="games">بازی‌ها</button>
-    <button class="nav-btn" data-page="rank">رتبه‌بندی</button>
-    <button class="nav-btn" data-page="missions">مأموریت‌ها</button>
-    <button class="nav-btn" data-page="profile">پروفایل</button>
-  </nav>
-  <div class="top-actions"><button class="sound-btn" id="soundBtn" title="صدا">♫</button><button class="user-chip" data-page="profile"><span class="online-dot"></span> بازیکن مهمان</button></div>
-</header>
-
+<header class="top"><a class="brand" href="#"><span class="logo">F</span><span><b>GAME FARA AI</b><small>PLAY · THINK · CONQUER</small></span></a><button id="menu" class="menu">☰</button><nav id="nav"><button data-page="home" class="selected">خانه</button><button data-page="games">بازی‌ها</button><button data-page="records">رکوردها</button></nav><span class="guest">● بازیکن مهمان</span></header>
 <main>
-<section class="page active" id="page-home">
-  <div class="season-strip"><span class="live-dot"></span> فصل اول <b>·</b> رقابت آغاز شده <span class="season-tag">SEASON 01</span></div>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><span></span> میدان رقابت تو آماده است</div>
-      <h1>فقط بازی نکن؛<br><em>قهرمان شو.</em></h1>
-      <p>شش میدان رقابت، چهار سطح چالش و فرصتی برای ثبت رکوردهای تازه. وارد بازی شو و جایگاهت را بساز.</p>
-      <div class="hero-actions"><button class="primary-btn" data-page="games">ورود به میدان <span>←</span></button><button class="ghost-btn" data-page="rank">مشاهده رتبه‌ها</button></div>
-      <div class="hero-stats"><div><b>۰۶</b><small>بازی اصلی</small></div><i></i><div><b>۰۴</b><small>سطح دشواری</small></div><i></i><div><b>∞</b><small>رکورد تازه</small></div></div>
-    </div>
-    <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core"><span>F</span><small>ARENA</small></div><div class="float-card fc-one">✦ <b>LEVEL UP</b></div><div class="float-card fc-two"><small>YOUR NEXT</small><b>RECORD</b><strong>?</strong></div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
-  </section>
-  <div class="section-head"><div><span class="eyebrow">CHOOSE YOUR ARENA</span><h2>میدان‌های بازی</h2></div><button class="text-btn" data-page="games">همه بازی‌ها ←</button></div>
-  <div class="game-grid" id="homeGames"></div>
-  <section class="bottom-banner"><div><span class="eyebrow">YOUR JOURNEY STARTS HERE</span><h2>رکورد بعدی، شاید مال تو باشد.</h2><p>یک بازی انتخاب کن و اولین امتیازت را ثبت کن.</p></div><button class="primary-btn" data-page="games">شروع رقابت ←</button></section>
+<section id="home" class="page show">
+<div class="hero"><div><span class="tag">فصل اول · میدان رقابت</span><h1>بازی کن.<br><em>هوشمندانه برنده شو.</em></h1><p>شش بازی مستقل با مراحل واقعی، چالش‌های متنوع و چهار سطح دشواری.</p><button class="primary" data-page="games">انتخاب بازی ←</button></div><div class="hero-symbol">F<span>✦</span></div></div>
+<div class="section-title"><div><small>CHOOSE YOUR ARENA</small><h2>میدان‌های رقابت</h2></div></div><div class="cards" id="homeCards"></div>
 </section>
-
-<section class="page" id="page-games">
-  <div class="page-heading"><span class="eyebrow">THE ARENAS</span><h1>انتخاب میدان بازی</h1><p>بازی مورد علاقه‌ات را انتخاب کن و سطح چالش را مشخص کن.</p></div>
-  <div class="difficulty-bar"><span>سطح دشواری:</span><button class="diff active" data-diff="ساده">ساده</button><button class="diff" data-diff="متوسط">متوسط</button><button class="diff" data-diff="سخت">سخت</button><button class="diff gold" data-diff="طلایی">✦ طلایی</button></div>
-  <div class="game-grid" id="allGames"></div>
+<section id="games" class="page">
+<div class="heading"><small>THE ARENAS</small><h1>انتخاب بازی</h1><p>بازی و سطح چالش را انتخاب کن.</p></div>
+<div class="levels"><span>سطح دشواری</span><button class="level active" data-level="ساده">ساده</button><button class="level" data-level="متوسط">متوسط</button><button class="level" data-level="سخت">سخت</button><button class="level gold" data-level="طلایی">✦ طلایی</button></div>
+<div class="cards" id="gameCards"></div>
 </section>
-
-<section class="page" id="page-rank">
-  <div class="page-heading"><span class="eyebrow">LEADERBOARD</span><h1>تالار قهرمانان</h1><p>رتبه‌بندی نمایشی این نسخه؛ رقابت آنلاین پس از اتصال سرور فعال می‌شود.</p></div>
-  <div class="rank-tabs"><button class="active">هفتگی</button><button>ماهانه</button><button>کلی</button></div>
-  <div class="panel rank-panel"><div class="rank-head"><span>رتبه</span><span>بازیکن</span><span>بازی</span><span>امتیاز</span></div>
-    <div class="rank-row"><b class="medal gold-medal">۱</b><strong>ShadowFox</strong><span>سودوکو</span><b>۲٬۸۴۰</b></div>
-    <div class="rank-row"><b class="medal silver-medal">۲</b><strong>Nova_17</strong><span>حدس کلمات</span><b>۲٬۵۹۰</b></div>
-    <div class="rank-row"><b class="medal bronze-medal">۳</b><strong>AriaX</strong><span>فرار بی‌نهایت</span><b>۲٬۳۱۰</b></div>
-    <div class="rank-row"><b>۴</b><strong>PixelStorm</strong><span>تفاوت‌یاب</span><b>۱٬۹۸۰</b></div>
-    <div class="rank-row"><b>۵</b><strong>Raven</strong><span>دفاع از قلعه</span><b>۱٬۷۶۰</b></div>
-  </div>
-</section>
-
-<section class="page" id="page-missions">
-  <div class="page-heading"><span class="eyebrow">DAILY CHALLENGES</span><h1>مأموریت‌های تو</h1><p>با انجام چالش‌ها XP بگیر و سطح کلی حسابت را ارتقا بده.</p></div>
-  <div class="mission-grid">
-    <article class="panel mission"><span class="mission-icon">◈</span><div><b>شروع قدرتمند</b><p>یک بازی را تا پایان انجام بده.</p><small>پاداش: ۵۰ XP</small></div><span class="mission-state">در انتظار</span></article>
-    <article class="panel mission"><span class="mission-icon">✦</span><div><b>ذهن آماده</b><p>در حدس کلمات، یک پاسخ درست پیدا کن.</p><small>پاداش: ۷۵ XP</small></div><span class="mission-state">در انتظار</span></article>
-    <article class="panel mission"><span class="mission-icon">⚡</span><div><b>تنوع‌طلب</b><p>دو بازی متفاوت را امتحان کن.</p><small>پاداش: ۱۰۰ XP</small></div><span class="mission-state">در انتظار</span></article>
-  </div>
-</section>
-
-<section class="page" id="page-profile">
-  <div class="page-heading"><span class="eyebrow">PLAYER PROFILE</span><h1>پروفایل بازیکن</h1><p>اطلاعات این بخش در این نسخه فقط روی همین دستگاه نگهداری می‌شود.</p></div>
-  <div class="profile-card panel"><div class="avatar">G</div><div class="profile-info"><span class="eyebrow">GUEST PLAYER</span><h2>بازیکن مهمان</h2><p>برای ذخیره دائمی رکوردها، حساب کاربری در نسخه متصل به سرور فعال خواهد شد.</p></div><div class="xp-box"><b id="xpValue">۰</b><small>XP دریافت‌شده</small></div></div>
-  <div class="section-head"><div><span class="eyebrow">YOUR RECORDS</span><h2>رکوردهای بازی</h2></div></div><div class="panel records" id="records"></div>
-</section>
-
-<section class="page" id="page-support">
-  <div class="page-heading"><span class="eyebrow">WE ARE HERE</span><h1>پشتیبانی</h1><p>در نسخه نهایی، درخواست‌ها به پنل مدیریت ارسال خواهند شد.</p></div>
-  <div class="panel support-panel"><label>موضوع درخواست<select id="supportType"><option>مشکل بازی</option><option>مشکل حساب</option><option>امتیاز و رتبه</option><option>پیشنهاد قابلیت جدید</option><option>سایر</option></select></label><label>شرح درخواست<textarea id="supportText" placeholder="پیامت را بنویس..."></textarea></label><button class="primary-btn" id="supportSend">ثبت درخواست</button><p id="supportMsg" class="muted"></p></div>
-</section>
+<section id="records" class="page"><div class="heading"><small>PLAYER RECORDS</small><h1>رکوردهای این دستگاه</h1><p>رکوردها در همین مرورگر ذخیره می‌شوند؛ برای همگام‌سازی آنلاین به سرور نیاز داریم.</p></div><div class="record-list" id="recordList"></div></section>
 </main>
-
-<footer><div class="footer-brand">GAME <b>FARA AI</b></div><span>PLAY · LEVEL UP · REPEAT</span><button data-page="support">پشتیبانی و ارتباط با ما</button><small>© GAME FARA AI</small></footer>
-
-<div class="modal-backdrop" id="gameModal" aria-hidden="true"><div class="game-modal panel"><button class="close-modal" id="closeModal">×</button><div class="modal-kicker" id="modalKicker">ARENA</div><h2 id="modalTitle">بازی</h2><p id="modalDesc"></p><div class="modal-difficulty" id="modalDifficulty"></div><div id="gameStage" class="game-stage"></div><div class="modal-foot"><span id="gameStatus">آماده‌ای؟</span><b id="gameScore">۰ امتیاز</b></div></div></div>
+<div class="overlay" id="overlay"><div class="modal"><button class="close" id="close">×</button><div class="game-kicker" id="gameKicker"></div><h2 id="gameTitle"></h2><p id="gameIntro"></p><div class="game-meta"><span id="levelLabel"></span><span id="timer">۰۰:۰۰</span><span id="score">۰ امتیاز</span></div><div id="playArea" class="play-area"></div><div class="game-actions"><button class="secondary" id="restart">شروع دوباره</button><button class="secondary" id="hint">راهنما</button></div><p id="feedback" class="feedback" aria-live="polite"></p></div></div>
+<footer><b>GAME FARA AI</b><span>PLAY · THINK · CONQUER</span><small>نسخه آزمایشی قابل بازی · v2</small></footer>
 <script src="app.js"></script>
 </body></html>
