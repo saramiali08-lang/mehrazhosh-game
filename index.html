@@ -1,80 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123c3b">
-  <meta name="description" content="مهرازهوش گیم؛ بازی کن، یاد بگیر و پیشرفت کن.">
-  <title>مهرازهوش گیم | بازی کن، یاد بگیر، پیشرفت کن</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b18">
+  <title>مهرازهوش گیم | میدان رقابت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="صفحه اصلی مهرازهوش گیم">
-      <span class="brand-mark">م</span>
-      <span><b>مهرازهوش</b><small>گیم و یادگیری</small></span>
+    <a class="brand" href="#" aria-label="مهرازهوش گیم">
+      <span class="brand-mark">M<span>H</span></span>
+      <span class="brand-copy"><b>مهرازهوش</b><small>GAME ARENA</small></span>
     </a>
-    <button class="profile-btn" id="profileBtn" aria-label="نمایش رکوردها">🏆 <span id="totalScore">۰</span></button>
+    <div class="top-actions">
+      <div class="sound-wrap"><button id="soundToggle" class="icon-btn" aria-label="روشن یا خاموش کردن صدا">♫</button><span id="soundLabel">صدا روشن</span></div>
+      <div class="profile-chip"><span class="avatar">★</span><span id="playerLevel">سطح ۱</span></div>
+    </div>
   </header>
 
-  <main>
+  <main class="shell">
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow">باشگاه بازی و یادگیری</span>
-        <h1>هوشت رو<br><em>به چالش بکش!</em></h1>
-        <p>بازی کن، مهارت تازه یاد بگیر و رکورد خودت رو بهتر کن.</p>
-        <a class="primary-btn" href="#games">شروع بازی <span>←</span></a>
+        <div class="eyebrow"><i></i> فصل اول · شروع رقابت</div>
+        <h1>آماده‌ای <span>رکورد</span> بزنی؟</h1>
+        <p>فکر کن، سریع تصمیم بگیر و به صدر جدول خودت برس.</p>
+        <div class="hero-actions"><button class="primary-btn" id="playNow">ورود به میدان <b>←</b></button><span class="live-note"><i></i> چالش‌های تازه در انتظار توست</span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="brain">🧠</div><span class="spark s1">✦</span><span class="spark s2">✧</span>
-        <span class="float-card fc1">+ امتیاز</span><span class="float-card fc2">چالش روز</span>
+        <div class="trophy">🏆</div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+        <div class="hero-tag tag-top">LEVEL UP</div><div class="hero-tag tag-bottom">+ XP</div>
       </div>
     </section>
 
-    <section class="stats" aria-label="آمار شما">
-      <div><strong id="gamesPlayed">۰</strong><span>بازی انجام‌شده</span></div>
-      <div><strong id="bestScore">۰</strong><span>بهترین امتیاز</span></div>
-      <div><strong id="streak">۰</strong><span>رکورد متوالی</span></div>
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon purple">✦</span><div><small>امتیاز کل</small><strong id="totalScore">۰</strong></div></article>
+      <article class="stat-card"><span class="stat-icon cyan">⚡</span><div><small>بهترین رکورد</small><strong id="bestScore">۰</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">🎮</span><div><small>بازی‌های انجام‌شده</small><strong id="gamesPlayed">۰</strong></div></article>
+      <article class="stat-card"><span class="stat-icon pink">🏅</span><div><small>رتبه بازیکن</small><strong id="rankName">تازه‌وارد</strong></div></article>
     </section>
 
-    <section class="section-head" id="games">
-      <div><span class="eyebrow">کتابخانه بازی‌ها</span><h2>از کجا شروع کنیم؟</h2></div>
-      <span class="free-tag">همیشه رایگان</span>
+    <section class="section-head" id="arena">
+      <div><div class="eyebrow">CHOOSE YOUR CHALLENGE</div><h2>میدان‌های رقابت</h2><p>هر بازی یک فرصت برای ثبت رکورد تازه است.</p></div>
+      <div class="filter-pills" id="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="mind">هوش و منطق</button><button class="filter" data-filter="speed">سرعت عمل</button></div>
     </section>
 
-    <nav class="filters" aria-label="دسته‌بندی بازی‌ها">
-      <button class="filter active" data-filter="همه">همه</button>
-      <button class="filter" data-filter="حافظه">حافظه</button>
-      <button class="filter" data-filter="منطق">منطق</button>
-      <button class="filter" data-filter="سرعت">سرعت عمل</button>
-      <button class="filter" data-filter="دانستنی">دانستنی</button>
-    </nav>
-
-    <section class="game-grid" id="gameGrid">
-      <button class="game-card" data-game="memory" data-category="حافظه"><span class="game-icon purple">🧩</span><span class="game-info"><b>حافظه تصویری</b><small>جفت‌های مشابه را پیدا کن</small><i>حافظه · آسان تا سخت</i></span><span class="card-arrow">←</span></button>
-      <button class="game-card" data-game="pattern" data-category="منطق"><span class="game-icon orange">🔢</span><span class="game-info"><b>الگوی بعدی</b><small>عدد بعدی دنباله را حدس بزن</small><i>منطق · سه سطح</i></span><span class="card-arrow">←</span></button>
-      <button class="game-card" data-game="word" data-category="دانستنی"><span class="game-icon green">🔤</span><span class="game-info"><b>حدس واژه</b><small>واژه پنهان را کشف کن</small><i>واژگان · تمرکز</i></span><span class="card-arrow">←</span></button>
-      <button class="game-card" data-game="logic" data-category="منطق"><span class="game-icon blue">💡</span><span class="game-info"><b>معمای منطقی</b><small>با دقت به سؤال پاسخ بده</small><i>تفکر · استدلال</i></span><span class="card-arrow">←</span></button>
-      <button class="game-card" data-game="reaction" data-category="سرعت"><span class="game-icon pink">⚡</span><span class="game-info"><b>سرعت واکنش</b><small>در لحظه درست لمس کن</small><i>سرعت · تمرکز</i></span><span class="card-arrow">←</span></button>
-      <button class="game-card" data-game="quiz" data-category="دانستنی"><span class="game-icon gold">🏅</span><span class="game-info"><b>دانش عمومی</b><small>دانسته‌هایت را محک بزن</small><i>آموزش · مسابقه</i></span><span class="card-arrow">←</span></button>
+    <section class="games-grid" id="gamesGrid">
+      <button class="game-card card-purple" data-game="sequence" data-category="mind">
+        <span class="game-number">01</span><span class="game-symbol">▦</span><span class="game-level">۶ مرحله · حافظه</span>
+        <strong>حافظه انفجاری</strong><small>الگوی نورها را به خاطر بسپار و تکرار کن.</small><span class="card-bottom"><b>شروع چالش</b><i>←</i></span>
+      </button>
+      <button class="game-card card-cyan" data-game="math" data-category="mind">
+        <span class="game-number">02</span><span class="game-symbol">∑</span><span class="game-level">زمان‌دار · محاسبه</span>
+        <strong>نبرد ذهن</strong><small>در زمان محدود، جواب درست را شکار کن.</small><span class="card-bottom"><b>شروع چالش</b><i>←</i></span>
+      </button>
+      <button class="game-card card-orange" data-game="reaction" data-category="speed">
+        <span class="game-number">03</span><span class="game-symbol">ϟ</span><span class="game-level">۵ دور · واکنش</span>
+        <strong>ضربه برق‌آسا</strong><small>در لحظه مناسب واکنش نشان بده؛ زودتر نه!</small><span class="card-bottom"><b>شروع چالش</b><i>←</i></span>
+      </button>
+      <button class="game-card card-pink" data-game="pattern" data-category="mind">
+        <span class="game-number">04</span><span class="game-symbol">◇</span><span class="game-level">مرحله‌ای · الگو</span>
+        <strong>شکار الگو</strong><small>قانون پنهان را کشف کن و گزینه درست را بزن.</small><span class="card-bottom"><b>شروع چالش</b><i>←</i></span>
+      </button>
     </section>
 
-    <section class="daily">
-      <div class="daily-icon">🌟</div><div><span class="eyebrow">پیشنهاد امروز</span><h3>یک چالش، یک قدم پیشرفت</h3><p>هر روز یک بازی کوتاه انجام بده و رکورد خودت را ارتقا بده.</p></div>
-      <button id="dailyBtn">چالش امروز</button>
+    <section class="daily-banner">
+      <div class="daily-icon">⚔</div><div><small>چالش روزانه</small><h3>امروز رکورد خودت را بشکن!</h3><p>یک بازی را کامل کن و امتیاز تجربه بگیر.</p></div><button id="dailyBtn">پذیرش مأموریت <span>←</span></button>
     </section>
+    <footer><span>© گروه آموزشی مهرازهوش</span><span>بازی کن · یاد بگیر · پیشرفت کن</span></footer>
   </main>
 
-  <footer><b>مهرازهوش گیم</b><span>بازی کن، یاد بگیر، پیشرفت کن.</span><small>نسخه آزمایشی · ساخته‌شده برای گروه آموزشی مهرازهوش</small></footer>
-
-  <div class="modal" id="gameModal" aria-hidden="true">
-    <div class="modal-panel">
-      <div class="modal-head"><div><span class="eyebrow" id="gameCategory">بازی</span><h2 id="gameTitle">عنوان بازی</h2></div><button class="close-btn" id="closeModal" aria-label="بستن">×</button></div>
-      <div class="game-content" id="gameContent"></div>
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <div class="game-modal">
+      <div class="modal-top"><div><span class="modal-kicker" id="modalKicker">CHALLENGE MODE</span><h2 id="modalTitle">نبرد ذهن</h2></div><button class="close-btn" id="closeGame" aria-label="بستن">×</button></div>
+      <div class="game-hud"><div><small>امتیاز این دور</small><b id="roundScore">۰</b></div><div class="timer-box"><small>زمان</small><b id="timer">۰۰</b></div><div><small>مرحله</small><b id="stage">۱ / ۶</b></div></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="game-area" id="gameArea"></div>
+      <div class="modal-bottom"><span id="gameHint">تمرکز کن؛ آماده‌ای؟</span><span class="streak" id="streak">🔥 زنجیره ۰</span></div>
     </div>
   </div>
-  <div class="toast" id="toast" role="status"></div>
+
+  <div class="win-overlay" id="winOverlay" aria-hidden="true">
+    <div class="confetti-layer" id="confetti"></div>
+    <div class="win-card"><div class="win-crown">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2 id="winTitle">ترکوندی!</h2><p id="winMessage">یک رکورد تازه ثبت شد.</p><div class="win-score"><small>امتیاز کسب‌شده</small><strong id="winScore">۰</strong></div><div class="win-rewards"><span>⭐ تجربه مثبت</span><span>🏅 مدال افتخار</span></div><button class="primary-btn" id="winContinue">بازگشت به میدان <b>←</b></button></div>
+  </div>
+  <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>
 </html>
